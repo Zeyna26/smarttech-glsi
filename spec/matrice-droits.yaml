@@ -1,0 +1,32 @@
+domaine: glsi.lan
+serveur: srv.glsi.lan
+
+hotes:
+  srv: 192.168.56.10
+  pc-win: 192.168.56.1
+  cli-linux: 192.168.56.50
+alias:
+  fichiers: srv
+  bureau: srv
+ports:
+  srv: [22, 445]
+  pc-win: [445]
+  bureau: [3389, 6080]
+
+groupes: [glsi, direction]
+
+utilisateurs:
+  - { nom: bouki, groupes: [glsi] }
+  - { nom: toto,  groupes: [glsi] }
+  - { nom: dg,    groupes: [glsi, direction] }
+
+partages:
+  projets:   { chemin: /srv/samba/projets,   groupe: glsi,      chiffre: false }
+  direction: { chemin: /srv/samba/direction, groupe: direction, chiffre: true }
+homes:
+  chemin: /srv/samba/homes
+
+droits:
+  bouki: { projets: rw, direction: none }
+  toto:  { projets: rw, direction: none }
+  dg:    { projets: rw, direction: rw }

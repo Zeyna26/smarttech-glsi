@@ -1,0 +1,4 @@
+creds
+*.cred
+.smarttech-creds
+*.pcap
